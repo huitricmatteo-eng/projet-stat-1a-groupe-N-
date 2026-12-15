@@ -1,0 +1,20 @@
+library(aws.s3)
+
+bucket_name <- "user-matteohuitric12"
+file_path <- "s3://matteohuitric12/diffusion/projet/input/loto_201911.csv"
+
+Sys.setenv(
+  AWS_S3_ENDPOINT = "minio.lab.sspcloud.fr",
+  AWS_ACCESS_KEY_ID = "4BAS2FBY5TC501XZGZ6P",
+  AWS_SECRET_ACCESS_KEY = "mAiHcQopLRJPxgnLvcdxlYSru9e62+74y8pygbnW",
+  AWS_SESSION_TOKEN = "eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJhY2Nlc3NLZXkiOiI0QkFTMkZCWTVUQzUwMVhaR1o2UCIsImF1ZCI6Im1pbmlvLWRhdGFub2RlIiwiYXV0aF90aW1lIjoxNzk3MzQwMTkzLCJhenAiOiJvbnl4aWEiLCJlbWFpbCI6Im1hdHRlby5odWl0cmljQGVsZXZlLmVuc2FpLmZyIiwiZW1haWxfdmVyaWZpZWQiOnRydWUsImV4cCI6MTc5Nzk0NTA3MywiZmFtaWx5X25hbWUiOiJIdWl0cmljIiwiZ2l2ZW5fbmFtZSI6Ik1hdHRlbyAiLCJncm91cHMiOlsiVVNFUl9PTllYSUEiXSwiaWF0IjoxNzk3MzQwMjczLCJpc3MiOiJodHRwczovL2F1dGgubGFiLnNzcGNsb3VkLmZyL2F1dGgvcmVhbG1zL3NzcGNsb3VkIiwianRpIjoib25ydHJ0OjhmYjlkMmJlLWFkZGUtYWZmYi00OGJmLTE0MDU3YzBjNjNjMCIsImxvY2FsZSI6ImZyIiwibmFtZSI6Ik1hdHRlbyAgSHVpdHJpYyIsIm9ueXhpYS11c2VybmFtZSI6Im1hdHRlb2h1aXRyaWMxMiIsInBvbGljeSI6InN0c29ubHksc3Rzb25seTIiLCJwcmVmZXJyZWRfdXNlcm5hbWUiOiJtYXR0ZW9odWl0cmljMTIiLCJzY29wZSI6Im9wZW5pZCBwcm9maWxlIGVtYWlsIHJlc291cmNlOm1pbmlvIiwic2lkIjoiSi04R2puMUpSOUt1cUFuTHdqaUNGbm9BIiwic3ViIjoiZTBkNjFmYjktNGUwOC00MmZhLWE3NWQtZjZkOWM3MjE0NjdhIiwidHlwIjoiQmVhcmVyIn0.EKB21WVWBd3zFv30CeNwtaV9MANwg_9EutoOfKyxHCDba8mAFHHanxTr8CRSSKZOmwBqQ3YgAbWJjra6hv0IrQ"
+) 
+
+loto_raw <- aws.s3::s3read_using(
+  FUN = readr::read_delim,
+  delim = ";",
+  object = file_path,
+  bucket = bucket_name,
+  locale = readr::locale(decimal_mark = ","),
+  opts = list("region" = "")
+)
